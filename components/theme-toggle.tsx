@@ -1,16 +1,23 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { applyTheme, getActiveTheme, type Theme } from "@/lib/theme";
 
+// The server cannot know the saved theme, so it renders "light". During
+// hydration React uses that server snapshot, then switches to the DOM value,
+// which avoids a hydration mismatch.
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() => getActiveTheme());
+  const theme = useSyncExternalStore<Theme>(subscribeToTheme, getActiveTheme, () => "light");
 
   function toggle() {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    applyTheme(nextTheme);
+    applyTheme(theme === "dark" ? "light" : "dark");
   }
 
   return (
