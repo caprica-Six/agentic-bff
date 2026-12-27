@@ -30,7 +30,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
-    "fallow": "^4.1.0",
+    "fallow": "4.0.1",
     "prettier": "^3.3.2",
     "tsx": "^4.23.1",
     "typescript": "^6.0.3",
