@@ -90,10 +90,12 @@ interface Profile {
 
 ## Getting started
 
+This project uses [pnpm](https://pnpm.io). With Node's Corepack enabled (`corepack enable`), the version pinned in `package.json` is used automatically.
+
 ```bash
-npm install
-npm run test
-npm run dev
+pnpm install
+pnpm test
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to see the profile page. Use the buttons under "Call an individual microservice endpoint" to inspect each raw service response, and the theme toggle for light/dark mode.
@@ -111,7 +113,7 @@ curl localhost:3000/api/friend-requests
 ### Running the MCP server
 
 ```bash
-npm run mcp
+pnpm mcp
 ```
 
 This starts a stdio MCP server exposing the `get_profile` tool. To try it from an MCP-aware client (Claude Code, Claude Desktop, etc.), point it at this command, e.g. in Claude Code's MCP config:
@@ -120,8 +122,8 @@ This starts a stdio MCP server exposing the `get_profile` tool. To try it from a
 {
   "mcpServers": {
     "agentic-bff": {
-      "command": "npx",
-      "args": ["tsx", "mcp/server.ts"],
+      "command": "pnpm",
+      "args": ["exec", "tsx", "mcp/server.ts"],
       "cwd": "/absolute/path/to/agentic-bff"
     }
   }
@@ -133,9 +135,9 @@ Then ask the connected agent to call `get_profile` — it gets back the same sha
 ### Other scripts
 
 ```bash
-npm run build   # production build
-npm run lint    # eslint
-npm run test    # vitest test suite
+pnpm build   # production build
+pnpm lint    # eslint
+pnpm test    # vitest test suite
 ```
 
 ## Repo conventions for agentic tooling
