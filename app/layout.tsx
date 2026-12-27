@@ -15,7 +15,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    // ThemeScript sets the `dark` class before hydration, so <html> differs from the server markup.
+    <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>
